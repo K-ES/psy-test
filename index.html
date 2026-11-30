@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Psy Test — онлайн-тест на определение темперамента с результатами и интерпретациями.">
-  <title>Psy Test — Определение темперамента</title>
+  <meta name="description" content="Psy Test — онлайн-тесты на темперамент и соционический тип с результатами и интерпретациями.">
+  <title>Psy Test — психологические тесты онлайн</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,37 +17,46 @@
     <main>
       <section class="screen screen--intro is-active" id="intro" aria-labelledby="intro-title">
         <div class="hero">
-          <p class="eyebrow">Тест темперамента</p>
-          <h1 id="intro-title" tabindex="-1">Узнайте, какой темперамент определяет ваш ритм жизни</h1>
-          <p class="lead">Ответьте на 20 вопросов и получите наглядный профиль: ведущий тип, его сильные стороны, зоны роста и практические рекомендации.</p>
+          <p class="eyebrow">Психологические тесты</p>
+          <h1 id="intro-title" tabindex="-1">Узнайте свой темперамент и соционический тип</h1>
+          <p class="lead">Два теста с понятными результатами: сначала оцените ритм жизни, затем определите тип информационного обмена.</p>
 
-          <div class="facts" aria-label="О тесте">
-            <div class="fact">
-              <span class="fact-value">20</span>
-              <span class="fact-label">вопросов</span>
-            </div>
-            <div class="fact">
-              <span class="fact-value">~5 мин</span>
-              <span class="fact-label">на прохождение</span>
-            </div>
-            <div class="fact">
-              <span class="fact-value">4</span>
-              <span class="fact-label">типа темперамента</span>
-            </div>
+          <div class="test-list" aria-label="Доступные тесты">
+            <article class="test-card">
+              <p class="test-number">Тест 01</p>
+              <h2>Темперамент</h2>
+              <p>20 вопросов о том, как вы действуете, общаетесь и восстанавливаетесь. Результат покажет ведущий тип и зоны роста.</p>
+              <div class="test-meta">
+                <span>~5 мин</span>
+                <span>4 типа</span>
+              </div>
+              <button class="button button--primary button--large" id="start-btn" data-test-start="temperament" type="button">
+                Начать тест <span aria-hidden="true">→</span>
+              </button>
+            </article>
+
+            <article class="test-card test-card--second">
+              <p class="test-number">Тест 02</p>
+              <h2>Соционический тип</h2>
+              <p>40 вопросов по четырём шкалам: экстраверсия, сенсорика, логика и рациональность. Результат — один из 16 социотипов.</p>
+              <div class="test-meta">
+                <span>~10 мин</span>
+                <span>16 типов</span>
+              </div>
+              <button class="button button--secondary button--large" id="socionics-btn" data-test-start="socionics" type="button">
+                Определить тип <span aria-hidden="true">→</span>
+              </button>
+            </article>
           </div>
 
-          <button class="button button--primary button--large" id="start-btn" type="button">
-            Начать тест <span aria-hidden="true">→</span>
-          </button>
-
-          <p class="disclaimer">Тест носит информационный характер и не является медицинской диагностикой.</p>
+          <p class="disclaimer">Тесты носят информационный характер и не являются медицинской диагностикой.</p>
         </div>
       </section>
 
       <section class="screen screen--quiz" id="quiz" aria-labelledby="question-text" hidden>
         <div class="quiz-card">
           <div class="quiz-top">
-            <span class="step" id="step-label">Вопрос 1 из 20</span>
+            <span class="step" id="step-label">Вопрос 1</span>
             <button class="button button--text" id="exit-btn" type="button">Завершить</button>
           </div>
 
@@ -98,14 +107,15 @@
           </article>
 
           <article class="distribution">
-            <h2>Распределение типов</h2>
+            <h2 id="distribution-title">Распределение типов</h2>
             <div class="bars" id="bars"></div>
-            <p class="hint">Проценты показывают относительную выраженность каждого типа в ваших ответах.</p>
+            <p class="hint" id="distribution-hint"></p>
           </article>
 
           <div class="result-actions">
             <button class="button button--primary" id="restart-btn" type="button">Пройти заново</button>
             <button class="button button--secondary" id="copy-btn" type="button">Скопировать результат</button>
+            <button class="button button--text" id="tests-btn" type="button">К другим тестам</button>
           </div>
           <p class="copy-status" id="copy-status" aria-live="polite"></p>
 
@@ -120,6 +130,6 @@
     </footer>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

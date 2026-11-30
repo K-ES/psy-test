@@ -51,6 +51,42 @@ jobs:
           sftp_only: true
           delete_remote_files: false
 
+      - name: Deploy quiz.js via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.BEGET_HOST }}
+          username: ${{ secrets.BEGET_USER }}
+          password: ${{ secrets.BEGET_PASSWORD }}
+          port: 22
+          local_path: './quiz.js'
+          remote_path: './'
+          sftp_only: true
+          delete_remote_files: false
+
+      - name: Deploy temperament.js via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.BEGET_HOST }}
+          username: ${{ secrets.BEGET_USER }}
+          password: ${{ secrets.BEGET_PASSWORD }}
+          port: 22
+          local_path: './temperament.js'
+          remote_path: './'
+          sftp_only: true
+          delete_remote_files: false
+
+      - name: Deploy socionics.js via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.BEGET_HOST }}
+          username: ${{ secrets.BEGET_USER }}
+          password: ${{ secrets.BEGET_PASSWORD }}
+          port: 22
+          local_path: './socionics.js'
+          remote_path: './'
+          sftp_only: true
+          delete_remote_files: false
+
       - name: Verify Beget settings and files
         if: always()
         env:
@@ -74,7 +110,7 @@ jobs:
           printf 'ls -la\nbye\n' | SSHPASS="$BEGET_PASSWORD" sshpass -e sftp \
             -oBatchMode=no -o StrictHostKeyChecking=no -P 22 -b - \
             "$BEGET_USER@$BEGET_HOST" > /tmp/beget-verify.log 2>&1
-          for file in index.html app.js styles.css; do
+          for file in index.html styles.css app.js quiz.js temperament.js socionics.js; do
             if grep -qE "[[:space:]]$file\$" /tmp/beget-verify.log; then
               echo "::notice title=Deployed file::$file"
             else
