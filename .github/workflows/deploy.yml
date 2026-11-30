@@ -51,13 +51,24 @@ jobs:
           sftp_only: true
           delete_remote_files: false
 
-      - name: Verify deployed files
+      - name: Verify Beget settings and files
         if: always()
         env:
           BEGET_HOST: ${{ secrets.BEGET_HOST }}
           BEGET_USER: ${{ secrets.BEGET_USER }}
           BEGET_PASSWORD: ${{ secrets.BEGET_PASSWORD }}
         run: |
+          if [ "$BEGET_HOST" = "eskrivon.beget.tech" ]; then
+            echo "::notice title=BEGET_HOST::matches provided server"
+          else
+            echo "::error title=BEGET_HOST::does not match provided server"
+          fi
+          if [ "$BEGET_USER" = "eskrivon_psytest" ]; then
+            echo "::notice title=BEGET_USER::matches provided login"
+          else
+            echo "::error title=BEGET_USER::does not match provided login"
+          fi
+
           set +e
           printf 'ls -la\nbye\n' | SSHPASS="$BEGET_PASSWORD" sshpass -e sftp \
             -oBatchMode=no -o StrictHostKeyChecking=no -P 22 -b - \
