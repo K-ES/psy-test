@@ -24,6 +24,17 @@ jobs:
             fi
           done
 
+          if [ "$BEGET_HOST" = "eskrivon.beget.tech" ]; then
+            echo "::notice title=BEGET_HOST value::matches provided host"
+          else
+            echo "::warning title=BEGET_HOST value::does not match provided host"
+          fi
+          if [ "$BEGET_USER" = "eskrivon_psytest" ]; then
+            echo "::notice title=BEGET_USER value::matches provided user"
+          else
+            echo "::warning title=BEGET_USER value::does not match provided user"
+          fi
+
           if [ -z "$BEGET_HOST" ] || [ -z "$BEGET_USER" ] || [ -z "$BEGET_PASSWORD" ]; then
             exit 0
           fi
