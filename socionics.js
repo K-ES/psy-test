@@ -1,3 +1,5 @@
+window.PsyTests = window.PsyTests || {};
+
 const SCALES = [
   {
     id: 'EI',
@@ -279,7 +281,7 @@ function calculate(answers) {
   };
 }
 
-export const SOCIONICS_TEST = {
+window.PsyTests.socionics = {
   id: 'socionics',
   questions: QUESTIONS,
   options: OPTIONS,

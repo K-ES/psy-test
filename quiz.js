@@ -212,6 +212,6 @@ elements.form.addEventListener('submit', (event) => {
   }
 });
 
-export function registerTests(configs) {
+window.PsyRegisterTests = function registerTests(configs) {
   tests = configs;
-}
+};
