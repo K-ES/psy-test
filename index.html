@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Psy Test — онлайн-тесты на темперамент и соционический тип с результатами и интерпретациями.">
   <title>Psy Test — психологические тесты онлайн</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=02">
 </head>
 <body>
   <div class="page">
@@ -30,7 +30,7 @@
                 <span>~5 мин</span>
                 <span>4 типа</span>
               </div>
-              <button class="button button--primary button--large" id="start-btn" data-test-start="temperament" type="button">
+              <button class="button button--primary button--large" id="start-btn" type="button" onclick="psyStartTest('temperament')">
                 Начать тест <span aria-hidden="true">→</span>
               </button>
             </article>
@@ -43,7 +43,7 @@
                 <span>~10 мин</span>
                 <span>16 типов</span>
               </div>
-              <button class="button button--secondary button--large" id="socionics-btn" data-test-start="socionics" type="button">
+              <button class="button button--secondary button--large" id="socionics-btn" type="button" onclick="psyStartTest('socionics')">
                 Определить тип <span aria-hidden="true">→</span>
               </button>
             </article>
@@ -126,13 +126,14 @@
 
     <footer class="site-footer">
       <span>Psy Test</span>
-      <span>Познание себя — первый шаг к изменениям</span>
+      <span class="footer-note">Познание себя — первый шаг к изменениям</span>
+      <span class="version">v02</span>
     </footer>
   </div>
 
-  <script src="quiz.js"></script>
-  <script src="temperament.js"></script>
-  <script src="socionics.js"></script>
-  <script src="app.js"></script>
+  <script src="quiz.js?v=02"></script>
+  <script src="temperament.js?v=02"></script>
+  <script src="socionics.js?v=02"></script>
+  <script src="app.js?v=02"></script>
 </body>
 </html>

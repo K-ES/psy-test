@@ -545,6 +545,11 @@ legend:focus {
   color: var(--text);
 }
 
+.site-footer .version {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 0 16px;
@@ -555,7 +560,7 @@ legend:focus {
   }
 
   .header-note,
-  .site-footer span:last-child {
+  .site-footer .footer-note {
     display: none;
   }
 

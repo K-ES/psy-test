@@ -1,6 +1,5 @@
 const elements = {
   screens: Array.from(document.querySelectorAll('.screen')),
-  startButtons: Array.from(document.querySelectorAll('[data-test-start]')),
   exitBtn: document.getElementById('exit-btn'),
   backBtn: document.getElementById('back-btn'),
   nextBtn: document.getElementById('next-btn'),
@@ -174,13 +173,6 @@ async function copyResult() {
   }
 }
 
-elements.startButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const test = tests[button.dataset.testStart];
-    if (test) start(test);
-  });
-});
-
 elements.restartBtn.addEventListener('click', () => {
   if (activeConfig) start(activeConfig);
 });
@@ -211,6 +203,11 @@ elements.form.addEventListener('submit', (event) => {
     showResult();
   }
 });
+
+window.psyStartTest = function psyStartTest(id) {
+  const test = tests[id];
+  if (test) start(test);
+};
 
 window.PsyRegisterTests = function registerTests(configs) {
   tests = configs;
