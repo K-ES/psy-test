@@ -28,10 +28,22 @@ jobs:
             exit 0
           fi
 
+          set +e
           printf 'pwd\nls -la\nbye\n' | SSHPASS="$BEGET_PASSWORD" sshpass -e sftp \
             -oBatchMode=no -o StrictHostKeyChecking=no -P 22 -b - \
             "$BEGET_USER@$BEGET_HOST" > /tmp/sftp-diagnose.log 2>&1
-          echo "::notice title=SFTP exit::$?"
+          sftp_rc=$?
+          set -e
+          echo "::notice title=SFTP exit::$sftp_rc"
+          python3 - <<'PY'
+          import os
+          text = open('/tmp/sftp-diagnose.log', errors='replace').read()
+          for key in ('BEGET_PASSWORD', 'BEGET_USER', 'BEGET_HOST'):
+              value = os.environ.get(key, '')
+              if value:
+                  text = text.replace(value, '***')
+          print('::notice title=SFTP log::' + ' '.join(text.split())[:500])
+          PY
           if grep -qiE 'permission denied|authentication failed' /tmp/sftp-diagnose.log; then
             echo "::warning title=SFTP error::authentication failed"
           elif grep -qiE 'timed out|timeout' /tmp/sftp-diagnose.log; then
