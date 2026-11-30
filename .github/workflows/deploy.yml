@@ -52,14 +52,32 @@ jobs:
           delete_remote_files: false
 
       - name: Verify deployed files
+        if: always()
         env:
           BEGET_HOST: ${{ secrets.BEGET_HOST }}
           BEGET_USER: ${{ secrets.BEGET_USER }}
           BEGET_PASSWORD: ${{ secrets.BEGET_PASSWORD }}
         run: |
+          set +e
           printf 'ls -la\nbye\n' | SSHPASS="$BEGET_PASSWORD" sshpass -e sftp \
             -oBatchMode=no -o StrictHostKeyChecking=no -P 22 -b - \
             "$BEGET_USER@$BEGET_HOST" > /tmp/beget-verify.log 2>&1
+          sftp_rc=$?
+          set -e
+          echo "::notice title=SFTP verify exit::$sftp_rc"
+          python3 - <<'PY'
+          import os
+          text = open('/tmp/beget-verify.log', errors='replace').read()
+          for key in ('BEGET_PASSWORD', 'BEGET_USER', 'BEGET_HOST'):
+              value = os.environ.get(key, '')
+              if value:
+                  text = text.replace(value, '***')
+          print('::notice title=SFTP verify log::' + ' '.join(text.split())[:500])
+          PY
+          if [ "$sftp_rc" -ne 0 ]; then
+            echo "::error title=SFTP verification::connection failed"
+            exit 1
+          fi
           for file in index.html app.js styles.css; do
             if grep -qE "[[:space:]]$file\$" /tmp/beget-verify.log; then
               echo "::notice title=Deployed file::$file"
