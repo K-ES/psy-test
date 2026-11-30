@@ -25,6 +25,7 @@ jobs:
           local_path: './index.html'
           remote_path: './'
           sftp_only: true
+          delete_remote_files: false
 
       - name: Deploy app.js via SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6
@@ -36,6 +37,7 @@ jobs:
           local_path: './app.js'
           remote_path: './'
           sftp_only: true
+          delete_remote_files: false
 
       - name: Deploy styles.css via SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6
@@ -47,3 +49,22 @@ jobs:
           local_path: './styles.css'
           remote_path: './'
           sftp_only: true
+          delete_remote_files: false
+
+      - name: Verify deployed files
+        env:
+          BEGET_HOST: ${{ secrets.BEGET_HOST }}
+          BEGET_USER: ${{ secrets.BEGET_USER }}
+          BEGET_PASSWORD: ${{ secrets.BEGET_PASSWORD }}
+        run: |
+          printf 'ls -la\nbye\n' | SSHPASS="$BEGET_PASSWORD" sshpass -e sftp \
+            -oBatchMode=no -o StrictHostKeyChecking=no -P 22 -b - \
+            "$BEGET_USER@$BEGET_HOST" > /tmp/beget-verify.log 2>&1
+          for file in index.html app.js styles.css; do
+            if grep -qE "[[:space:]]$file\$" /tmp/beget-verify.log; then
+              echo "::notice title=Deployed file::$file"
+            else
+              echo "::error title=Missing file::$file"
+              exit 1
+            fi
+          done
