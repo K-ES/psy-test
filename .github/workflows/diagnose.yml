@@ -66,3 +66,32 @@ jobs:
           else
             echo "::notice title=SFTP error::other"
           fi
+
+      - name: Try password variants
+        env:
+          BEGET_HOST: ${{ secrets.BEGET_HOST }}
+          BEGET_USER: ${{ secrets.BEGET_USER }}
+          BEGET_PASSWORD: ${{ secrets.BEGET_PASSWORD }}
+        run: |
+          if [ -z "$BEGET_HOST" ] || [ -z "$BEGET_USER" ] || [ -z "$BEGET_PASSWORD" ]; then
+            exit 0
+          fi
+          try_password() {
+            label="$1"
+            candidate="$2"
+            set +e
+            printf 'bye\n' | SSHPASS="$candidate" sshpass -e sftp \
+              -oBatchMode=no -o StrictHostKeyChecking=no -P 22 -b - \
+              "$BEGET_USER@$BEGET_HOST" > /tmp/sftp-variant.log 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -eq 0 ]; then
+              echo "::notice title=Password variant::$label works"
+            else
+              echo "::warning title=Password variant::$label failed"
+            fi
+          }
+          trimmed=$(printf '%s' "$BEGET_PASSWORD" | tr -d '[:space:]')
+          unquoted=$(printf '%s' "$BEGET_PASSWORD" | sed 's/^"//; s/"$//')
+          try_password trimmed "$trimmed"
+          try_password unquoted "$unquoted"
