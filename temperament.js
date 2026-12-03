@@ -1,5 +1,6 @@
 window.PsyTests = window.PsyTests || {};
 
+(function () {
 const TYPES = [
   {
     id: 'sanguine',
@@ -177,3 +178,5 @@ window.PsyTests.temperament = {
   options: OPTIONS,
   calculate
 };
+
+})();
